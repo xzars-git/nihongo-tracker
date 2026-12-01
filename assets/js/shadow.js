@@ -39,6 +39,7 @@
     romaji: { id: "Romaji", en: "Romaji", ja: "ローマ字" },
     romajiNote: { id: "Romaji dan arti dibuat otomatis (arti video baru dari AI lokal), bisa salah.", en: "Romaji and meanings are automatic (newer videos: meanings by a local AI) and can be wrong.", ja: "ローマ字と意味は自動生成です（新しい動画の意味はローカルAI）。誤りがあります。" },
     audio: { id: "🎧 Audio saja", en: "🎧 Audio only", ja: "🎧 音声のみ" },
+    settings: { id: "⚙ Pengaturan", en: "⚙ Settings", ja: "⚙ 設定" },
     choose: { id: "Pilih video", en: "Choose a video", ja: "動画を選ぶ" },
     other: { id: "Lainnya", en: "Other", ja: "その他" },
     play: { id: "Putar / jeda", en: "Play / pause", ja: "再生 / 停止" },
@@ -66,9 +67,10 @@
       <div id="shBody" hidden>
         <div class="sh-top" id="shTop">
           <div class="sh-vid"><div id="shPlayer"></div></div>
-          <div class="sh-bar" id="shBar"></div>
+          <details class="sh-set"><summary class="mono">${esc(L(UI.settings))}</summary><div class="sh-bar" id="shBar"></div></details>
           <div class="sh-dock" id="shDock">
-            <button type="button" id="dPrev" aria-label="${esc(L(UI.prev))}">◀</button><button type="button" id="dPlay" class="play" aria-label="${esc(L(UI.play))}">▶</button><button type="button" id="dLoop" aria-label="${esc(L(UI.loop))}">⟲</button><button type="button" id="dNext" aria-label="${esc(L(UI.next))}">▶|</button><button type="button" id="dRate" title="${esc(L(UI.rate))}"></button>
+            <div class="sh-prog mono"><span id="dLine"></span><input type="range" id="dSeek" min="0" value="0" aria-label="${esc(L(UI.lines))}"><span id="dTime"></span></div>
+            <div><button type="button" id="dPrev" aria-label="${esc(L(UI.prev))}">◀</button><button type="button" id="dPlay" class="play" aria-label="${esc(L(UI.play))}">▶</button><button type="button" id="dLoop" aria-label="${esc(L(UI.loop))}">⟲</button><button type="button" id="dNext" aria-label="${esc(L(UI.next))}">▶|</button><button type="button" id="dRate" title="${esc(L(UI.rate))}"></button></div>
           </div>
           <p class="mono sh-meta" id="shMeta"></p>
           <button type="button" class="sh-logbtn mono" id="shLog"></button>
@@ -84,19 +86,14 @@
     $("#shBody").classList.toggle("audio", S.audio);
     $("#dLoop").setAttribute("aria-pressed", S.loop); $("#dRate").textContent = S.rate + "x";
     $("#shBar").innerHTML =
-      b("shAudio", L(UI.audio), S.audio) + b("shPrev", L(UI.prev)) + b("shNext", L(UI.next)) + b("shLoop", L(UI.loop), S.loop) + b("shAuto", L(UI.auto), S.auto) + b("shGap", L(UI.gap), S.gap) + (S.data?.lines.some(l => l.r) ? b("shRomaji", L(UI.romaji), S.romaji) : "") + (S.data?.lines.some(l => l.tr) ? b("shMeaning", L(UI.meaning), S.meaning) : "") +
-      `<span class="sh-rates" role="group" aria-label="${esc(L(UI.reps))}" title="${esc(L(UI.reps))}">${[1, 2, 3, 5].map(r => `<button type="button" data-reps="${r}" aria-pressed="${S.reps === r}">${r}×</button>`).join("")}</span>` +
-      `<span class="sh-rates" role="group" aria-label="${esc(L(UI.speed))}">${[0.5, 0.75, 1].map(r => `<button type="button" data-rate="${r}" aria-pressed="${S.rate === r}">${r}x</button>`).join("")}</span>`;
+      b("shAudio", L(UI.audio), S.audio) + b("shAuto", L(UI.auto), S.auto) + b("shGap", L(UI.gap), S.gap) + (S.data?.lines.some(l => l.r) ? b("shRomaji", L(UI.romaji), S.romaji) : "") + (S.data?.lines.some(l => l.tr) ? b("shMeaning", L(UI.meaning), S.meaning) : "") +
+      `<span class="sh-rates" role="group" aria-label="${esc(L(UI.reps))}" title="${esc(L(UI.reps))}">${[1, 2, 3, 5].map(r => `<button type="button" data-reps="${r}" aria-pressed="${S.reps === r}">${r}×</button>`).join("")}</span>`;
     $("#shAudio").onclick = () => { S.audio = !S.audio; pref(); bar(); };
-    $("#shPrev").onclick = () => go(S.cur - 1);
-    $("#shNext").onclick = () => go(S.cur + 1);
-    $("#shLoop").onclick = () => { S.loop = !S.loop; if (S.loop) S.auto = false; pref(); bar(); };
     $("#shAuto").onclick = () => { S.auto = !S.auto; S.play = 0; if (S.auto) { S.loop = false; go(S.cur, true); } else { clearTimeout(S.timer); S.wait = false; } pref(); bar(); };
     $("#shGap").onclick = () => { S.gap = !S.gap; pref(); bar(); };
     document.querySelectorAll("[data-reps]").forEach(x => x.onclick = () => { S.reps = +x.dataset.reps; S.play = 0; pref(); bar(); });
     if ($("#shMeaning")) $("#shMeaning").onclick = () => { S.meaning = !S.meaning; pref(); $("#shList").classList.toggle("meaning", S.meaning); bar(); };
     if ($("#shRomaji")) $("#shRomaji").onclick = () => { S.romaji = !S.romaji; pref(); $("#shList").classList.toggle("romaji", S.romaji); bar(); };
-    document.querySelectorAll("[data-rate]").forEach(x => x.onclick = () => setRate(+x.dataset.rate));
   }
 
   function list() {
@@ -137,6 +134,8 @@
     $("#dPlay").onclick = toggle;
     $("#dLoop").onclick = () => { S.loop = !S.loop; if (S.loop) S.auto = false; pref(); bar(); };
     $("#dRate").onclick = () => setRate({ 1: 0.75, 0.75: 0.5, 0.5: 1 }[S.rate] ?? 1);
+    // dragging the bar jumps to the line at that point
+    $("#dSeek").oninput = () => { const t = +$("#dSeek").value, ls = S.data.lines; let k = 0; while (k + 1 < ls.length && ls[k + 1].s <= t) k++; go(k, true); };
   }
   // ✔ marks belong to today only: they reset at midnight (local time)
   const saveDone = () => store.set("shadow.done." + S.vid, { day: today(), list: [...S.done] });
@@ -181,6 +180,9 @@
     }
     if (playing || S.wait) { if (++S.n % 50 === 0) saveSess(); }
     const icon = playing ? "❚❚" : "▶"; if ($("#dPlay").textContent !== icon) $("#dPlay").textContent = icon;
+    const sk = $("#dSeek"), dur = p.getDuration?.() || ls.at(-1).e;
+    if (document.activeElement !== sk) { sk.max = Math.ceil(dur); sk.value = Math.floor(t); }
+    $("#dTime").textContent = `${fmt(t)} / ${fmt(dur)}`; $("#dLine").textContent = `${S.cur + 1}/${ls.length}`;
     if (playing) { add(0.1); $("#shMeta").textContent = meta(); logBtn(); }
     if (S.loop) { if (over) seek(ls[S.cur].s); }
     else if (S.auto) { if (over) endPlay(); }
