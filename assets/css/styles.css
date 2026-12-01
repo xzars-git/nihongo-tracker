@@ -304,3 +304,18 @@ body.danger::after{content:"";position:fixed;inset:0;pointer-events:none;z-index
 .sys-hist>summary small{font:400 12px 'JetBrains Mono','Noto Sans JP',monospace}
 .sys-hist[open]{padding-bottom:16px}.sys-hist[open]>summary{border-bottom:2px dashed var(--dot);margin-bottom:12px}
 .heat i[data-n="light"]{background:repeating-linear-gradient(-45deg,var(--h1) 0 3px,var(--dot) 3px 6px)}
+/* shadowing: video picker that folds away, level badges, audio-only mode and a phone dock */
+.sh-choose{margin-bottom:12px}.sh-choose summary{cursor:pointer;font-weight:700;border:3px solid var(--line);background:var(--card);padding:8px 12px;margin-bottom:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sh-lv{display:inline-block;font:700 11px 'JetBrains Mono',monospace;background:var(--ink);color:var(--bg);padding:1px 6px;vertical-align:2px}
+#shBody.audio .sh-vid{height:1px;overflow:hidden;opacity:0}   /* not display:none, so the player keeps playing */
+.sh-dock{display:none}
+@media (max-width:700px){
+  .sh-dock{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:5;gap:6px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--bg);border-top:3px solid var(--line)}
+  .sh-dock button{flex:1;min-height:52px;font:700 20px 'JetBrains Mono',monospace;background:var(--card);color:var(--ink);border:3px solid var(--line);cursor:pointer}
+  .sh-dock .play{flex:1.6;background:var(--y);color:var(--k)}.sh-dock button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+  #shDock #dRate{font-size:15px}
+  #shBody{padding-bottom:90px}
+  #shPrev,#shNext,#shLoop,#shBar>.sh-rates:last-child{display:none}
+  .sh-list li.on .sh-ln{font-size:21px}.sh-list li.on .sh-r{font-size:14px}.sh-list li.on .sh-m{font-size:15px}
+}
+.sh-langs{flex-wrap:wrap}.sh-langs button{white-space:nowrap}

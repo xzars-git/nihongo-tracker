@@ -37,7 +37,12 @@
     copied: { id: "Disalin. Di Nihongo Sync tekan Tempel shadowing.", en: "Copied. In Nihongo Sync, press Tempel shadowing.", ja: "コピーしました。Nihongo Syncで「Tempel shadowing」を押してください。" },
     meaning: { id: "Arti", en: "Meaning", ja: "意味" },
     romaji: { id: "Romaji", en: "Romaji", ja: "ローマ字" },
-    romajiNote: { id: "Romaji dibuat otomatis, kata yang jarang bisa salah.", en: "Romaji is automatic; rare words can be wrong.", ja: "ローマ字は自動生成です。まれな語は誤りがあります。" },
+    romajiNote: { id: "Romaji dan arti dibuat otomatis (arti video baru dari AI lokal), bisa salah.", en: "Romaji and meanings are automatic (newer videos: meanings by a local AI) and can be wrong.", ja: "ローマ字と意味は自動生成です（新しい動画の意味はローカルAI）。誤りがあります。" },
+    audio: { id: "🎧 Audio saja", en: "🎧 Audio only", ja: "🎧 音声のみ" },
+    choose: { id: "Pilih video", en: "Choose a video", ja: "動画を選ぶ" },
+    other: { id: "Lainnya", en: "Other", ja: "その他" },
+    play: { id: "Putar / jeda", en: "Play / pause", ja: "再生 / 停止" },
+    rate: { id: "Kecepatan (ketuk untuk ganti)", en: "Speed (tap to change)", ja: "速度（タップで変更）" },
     auto: { id: "Otomatis", en: "Auto", ja: "自動" },
     gap: { id: "Giliranmu", en: "Your turn", ja: "あなたの番" },
     reps: { id: "Ulangi tiap baris", en: "Repeats per line", ja: "各行の繰り返し" },
@@ -47,7 +52,8 @@
     lines: { id: "baris", en: "lines", ja: "行" },
   };
 
-  const S = { key: null, idx: [], romaji: false, langF: "all", reps: 1, auto: false, gap: false, play: 0, wait: false, guard: 0, timer: 0, done: new Set(), vid: null, data: null, cur: 0, loop: false, meaning: true, rate: 1, secs: 0, player: null, };
+  const phone = matchMedia("(max-width: 700px)").matches;
+  const S = { key: null, idx: [], romaji: true, langF: "all", lvlF: "all", audio: phone, reps: 1, auto: false, gap: false, play: 0, wait: false, guard: 0, timer: 0, done: new Set(), vid: null, data: null, cur: 0, loop: false, meaning: true, rate: 1, secs: 0, player: null, };
 
   const fmt = n => `${Math.floor(n / 60)}:${String(Math.floor(n % 60)).padStart(2, "0")}`;
 
@@ -56,11 +62,14 @@
     $("#page").innerHTML = `
       <h1>${esc(L(UI.title))}</h1>
       <p class="sh-lead">${esc(L(UI.lead))}</p>
-      <div id="shPick" class="sh-pick"></div>
+      <details class="sh-choose" id="shChoose" open><summary class="mono" id="shNow">${esc(L(UI.choose))}</summary><div id="shPick" class="sh-pick"></div></details>
       <div id="shBody" hidden>
         <div class="sh-top" id="shTop">
           <div class="sh-vid"><div id="shPlayer"></div></div>
           <div class="sh-bar" id="shBar"></div>
+          <div class="sh-dock" id="shDock">
+            <button type="button" id="dPrev" aria-label="${esc(L(UI.prev))}">◀</button><button type="button" id="dPlay" class="play" aria-label="${esc(L(UI.play))}">▶</button><button type="button" id="dLoop" aria-label="${esc(L(UI.loop))}">⟲</button><button type="button" id="dNext" aria-label="${esc(L(UI.next))}">▶|</button><button type="button" id="dRate" title="${esc(L(UI.rate))}"></button>
+          </div>
           <p class="mono sh-meta" id="shMeta"></p>
           <button type="button" class="sh-logbtn mono" id="shLog"></button>
         </div>
@@ -72,10 +81,13 @@
 
   function bar() {
     const b = (id, label, on) => `<button type="button" id="${id}" ${on === undefined ? "" : `aria-pressed="${on}"`}>${esc(label)}</button>`;
+    $("#shBody").classList.toggle("audio", S.audio);
+    $("#dLoop").setAttribute("aria-pressed", S.loop); $("#dRate").textContent = S.rate + "x";
     $("#shBar").innerHTML =
-      b("shPrev", L(UI.prev)) + b("shNext", L(UI.next)) + b("shLoop", L(UI.loop), S.loop) + b("shAuto", L(UI.auto), S.auto) + b("shGap", L(UI.gap), S.gap) + (S.data?.lines.some(l => l.r) ? b("shRomaji", L(UI.romaji), S.romaji) : "") + (S.data?.lines.some(l => l.tr) ? b("shMeaning", L(UI.meaning), S.meaning) : "") +
+      b("shAudio", L(UI.audio), S.audio) + b("shPrev", L(UI.prev)) + b("shNext", L(UI.next)) + b("shLoop", L(UI.loop), S.loop) + b("shAuto", L(UI.auto), S.auto) + b("shGap", L(UI.gap), S.gap) + (S.data?.lines.some(l => l.r) ? b("shRomaji", L(UI.romaji), S.romaji) : "") + (S.data?.lines.some(l => l.tr) ? b("shMeaning", L(UI.meaning), S.meaning) : "") +
       `<span class="sh-rates" role="group" aria-label="${esc(L(UI.reps))}" title="${esc(L(UI.reps))}">${[1, 2, 3, 5].map(r => `<button type="button" data-reps="${r}" aria-pressed="${S.reps === r}">${r}×</button>`).join("")}</span>` +
       `<span class="sh-rates" role="group" aria-label="${esc(L(UI.speed))}">${[0.5, 0.75, 1].map(r => `<button type="button" data-rate="${r}" aria-pressed="${S.rate === r}">${r}x</button>`).join("")}</span>`;
+    $("#shAudio").onclick = () => { S.audio = !S.audio; pref(); bar(); };
     $("#shPrev").onclick = () => go(S.cur - 1);
     $("#shNext").onclick = () => go(S.cur + 1);
     $("#shLoop").onclick = () => { S.loop = !S.loop; if (S.loop) S.auto = false; pref(); bar(); };
@@ -84,7 +96,7 @@
     document.querySelectorAll("[data-reps]").forEach(x => x.onclick = () => { S.reps = +x.dataset.reps; S.play = 0; pref(); bar(); });
     if ($("#shMeaning")) $("#shMeaning").onclick = () => { S.meaning = !S.meaning; pref(); $("#shList").classList.toggle("meaning", S.meaning); bar(); };
     if ($("#shRomaji")) $("#shRomaji").onclick = () => { S.romaji = !S.romaji; pref(); $("#shList").classList.toggle("romaji", S.romaji); bar(); };
-    document.querySelectorAll("[data-rate]").forEach(x => x.onclick = () => { S.rate = +x.dataset.rate; store.set("shadow.rate", S.rate); S.player?.setPlaybackRate(S.rate); bar(); });
+    document.querySelectorAll("[data-rate]").forEach(x => x.onclick = () => setRate(+x.dataset.rate));
   }
 
   function list() {
@@ -100,7 +112,11 @@
     logBtn();
     document.querySelectorAll("#shList li").forEach(li => li.classList.toggle("on", +li.dataset.i === S.cur));
     // keep the current line just below the pinned player + buttons
-    const on = $("#shList li.on"); if (on) { const top = $("#shTop").getBoundingClientRect().bottom, r = on.getBoundingClientRect(); if (r.top < top || r.bottom > innerHeight) scrollBy({ top: r.top - top - 12, behavior: "smooth" }); }
+    const on = $("#shList li.on"); if (on) {
+      const top = $("#shTop").getBoundingClientRect().bottom, r = on.getBoundingClientRect();
+      const d = $("#shDock"), bottom = getComputedStyle(d).position === "fixed" ? d.getBoundingClientRect().top : innerHeight;  // phone: above the dock
+      if (r.top < top || r.bottom > bottom) scrollBy({ top: r.top - top - 12, behavior: "smooth" });
+    }
   }
 
   function go(i, play) {
@@ -111,7 +127,17 @@
     mark();
   }
 
-  const pref = () => store.set("shadow.pref", { reps: S.reps, auto: S.auto, gap: S.gap, romaji: S.romaji, meaning: S.meaning });
+  const pref = () => store.set("shadow.pref", { reps: S.reps, auto: S.auto, gap: S.gap, romaji: S.romaji, meaning: S.meaning, audio: S.audio });
+  const setRate = r => { S.rate = r; store.set("shadow.rate", r); S.player?.setPlaybackRate(r); bar(); };
+  const toggle = () => S.player?.getPlayerState() === 1 ? S.player.pauseVideo() : S.player?.playVideo();
+  // phone dock: the same actions as the bar, big and at the bottom of the screen
+  function dock() {
+    $("#dPrev").onclick = () => go(S.cur - 1, true);
+    $("#dNext").onclick = () => go(S.cur + 1, true);
+    $("#dPlay").onclick = toggle;
+    $("#dLoop").onclick = () => { S.loop = !S.loop; if (S.loop) S.auto = false; pref(); bar(); };
+    $("#dRate").onclick = () => setRate({ 1: 0.75, 0.75: 0.5, 0.5: 1 }[S.rate] ?? 1);
+  }
   // ✔ marks belong to today only: they reset at midnight (local time)
   const saveDone = () => store.set("shadow.done." + S.vid, { day: today(), list: [...S.done] });
   const loadDone = id => { const d = store.get("shadow.done." + id, {}); return new Set(d.day === today() ? d.list : []); };
@@ -154,6 +180,7 @@
       const lr = S.lr[S.rate] ||= {}; lr[S.cur] = (lr[S.cur] || 0) + 1;  // which line, at which speed, how many times
     }
     if (playing || S.wait) { if (++S.n % 50 === 0) saveSess(); }
+    const icon = playing ? "❚❚" : "▶"; if ($("#dPlay").textContent !== icon) $("#dPlay").textContent = icon;
     if (playing) { add(0.1); $("#shMeta").textContent = meta(); logBtn(); }
     if (S.loop) { if (over) seek(ls[S.cur].s); }
     else if (S.auto) { if (over) endPlay(); }
@@ -226,6 +253,9 @@
     const old = store.get("shadow.sess." + id, {}), keep = old.day === today() ? old : {};
     S.done = loadDone(id); S.cur = Math.min(keep.cur || 0, S.data.lines.length - 1); S.secs = keep.secs || 0; S.afk = keep.afk || 0;
     S.lineSecs = 0; S.lineAt = S.cur; S.play = 0; S.plays = keep.plays || 0; S.rates = keep.rates || {}; S.lr = keep.lr || {}; S.endSeen = false; S.n = 0; S.day = today();
+    store.set("shadow.last", id);
+    const info = S.idx.find(v => v.id === id) || S.data;
+    $("#shNow").textContent = `📼 ${info.level ? info.level + " · " : ""}${S.data.title}`;
     $("#shBody").hidden = false; bar(); list(); $("#shMeta").textContent = meta(); logBtn();
     $("#shLog").onclick = () => navigator.clipboard?.writeText(logCmd()).then(() => { $("#shLog").textContent = "✔ " + L(UI.copied); setTimeout(logBtn, 2500); }, () => prompt(L(UI.log), logCmd()));
     await loadYT();
@@ -243,25 +273,35 @@
     else if (e.key === " " && e.target.tagName !== "BUTTON") { e.preventDefault(); S.player?.getPlayerState() === 1 ? S.player.pauseVideo() : S.player?.playVideo(); }
   });
 
+  // level categories: easiest first (N5 → N5-N4 → N4 → …), videos without a level last as "Other"
+  const lvlKey = l => l ? -l.match(/\d/g).reduce((a, b) => a + +b, 0) / l.match(/\d/g).length : 9;
   function pick() {
     const langs = [["all", L(UI.all)], ["ja", "日本語"], ["en", "English"]];
-    const vids = S.idx.filter(v => S.langF === "all" || (v.lang || "ja") === S.langF);
+    const byLang = S.idx.filter(v => S.langF === "all" || (v.lang || "ja") === S.langF);
+    const lvls = [...new Set(byLang.map(v => v.level || ""))].sort((a, b) => lvlKey(a) - lvlKey(b));
+    if (S.lvlF !== "all" && !lvls.includes(S.lvlF)) S.lvlF = "all";
+    const vids = byLang.filter(v => S.lvlF === "all" || (v.level || "") === S.lvlF).sort((a, b) => lvlKey(a.level) - lvlKey(b.level));
+    const chip = (attr, k, n, on) => `<button type="button" ${attr}="${esc(k)}" aria-pressed="${on}">${esc(n)}</button>`;
     $("#shPick").innerHTML =
-      `<div class="sh-langs" role="group">${langs.map(([k, n]) => `<button type="button" data-pl="${k}" aria-pressed="${S.langF === k}">${esc(n)}</button>`).join("")}</div>` +
-      (vids.length ? vids.map(v => `<button type="button" data-id="${esc(v.id)}" aria-pressed="${v.id === S.vid}"><b>${esc(v.title)}</b><small class="mono">${(v.lang || "ja").toUpperCase()} · ${esc(v.author)} · ${v.n} ${esc(L(UI.lines))}${v.kind !== "manual" ? " · " + v.kind : ""}</small></button>`).join("") : `<p class="sh-empty">${esc(L(UI.none))}</p>`);
+      `<div class="sh-langs" role="group">${langs.map(([k, n]) => chip("data-pl", k, n, S.langF === k)).join("")}</div>` +
+      (lvls.length > 1 ? `<div class="sh-langs" role="group">${chip("data-lv", "all", L(UI.all), S.lvlF === "all")}${lvls.map(l => chip("data-lv", l, l || L(UI.other), S.lvlF === l)).join("")}</div>` : "") +
+      (vids.length ? vids.map(v => `<button type="button" data-id="${esc(v.id)}" aria-pressed="${v.id === S.vid}"><b>${v.level ? `<span class="sh-lv">${esc(v.level)}</span> ` : ""}${esc(v.title)}</b><small class="mono">${(v.lang || "ja").toUpperCase()} · ${esc(v.author)} · ${v.n} ${esc(L(UI.lines))}${v.kind !== "manual" ? " · " + v.kind : ""}</small></button>`).join("") : `<p class="sh-empty">${esc(L(UI.none))}</p>`);
     $("#shPick").querySelectorAll("[data-pl]").forEach(b => b.onclick = () => { S.langF = b.dataset.pl; store.set("shadow.lang", S.langF); pick(); });
-    $("#shPick").querySelectorAll("[data-id]").forEach(b => b.onclick = () => open(b.dataset.id).then(pick));
+    $("#shPick").querySelectorAll("[data-lv]").forEach(b => b.onclick = () => { S.lvlF = b.dataset.lv; store.set("shadow.lvl", S.lvlF); pick(); });
+    $("#shPick").querySelectorAll("[data-id]").forEach(b => b.onclick = () => open(b.dataset.id).then(() => { $("#shChoose").open = false; pick(); scrollTo(0, 0); }));
     return vids;
   }
 
 
   (async () => {
-    shell();
+    // saved settings (they were saved before but never read back)
+    Object.assign(S, store.get("shadow.pref", {})); S.rate = store.get("shadow.rate", 1); S.langF = store.get("shadow.lang", "all"); S.lvlF = store.get("shadow.lvl", "all");
+    shell(); dock();
     try { S.idx = await getJSON("data/shadow/index.json"); } catch { S.idx = []; }
     if (!Array.isArray(S.idx) || !S.idx.length) await unlock();
     if (!Array.isArray(S.idx) || !S.idx.length) { $("#shPick").innerHTML = `<p class="sh-empty">${esc(L(UI.empty))}</p>`; return; }
-    const first = pick()[0];
-    if (first) await open(first.id).then(pick);
+    const shown = pick(), last = S.idx.find(v => v.id === store.get("shadow.last", "")), first = last || shown[0];  // reopen the last video
+    if (first) { await open(first.id).then(pick); if (last) $("#shChoose").open = false; }
     setInterval(tick, 100);
     // page left open past midnight: start the new day clean (✔ marks, time, plays)
     setInterval(() => {
