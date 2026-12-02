@@ -29,6 +29,36 @@
    "skill": "speaking",
    "level": "B1",
    "source": "live test with teacher (assessment)"
+  },
+  {
+   "date": "2026-12-02",
+   "skill": "overall",
+   "level": "B1",
+   "source": "online test 49.5 (screenshot shown 2026-12-02)"
+  },
+  {
+   "date": "2026-12-02",
+   "skill": "reading",
+   "level": "B2",
+   "source": "online test 49.5 (screenshot shown 2026-12-02)"
+  },
+  {
+   "date": "2026-12-02",
+   "skill": "grammar",
+   "level": "A2",
+   "source": "online test 49.5 (screenshot shown 2026-12-02)"
+  },
+  {
+   "date": "2026-12-02",
+   "skill": "listening",
+   "level": "B1",
+   "source": "online test 49.5 (screenshot shown 2026-12-02)"
+  },
+  {
+   "date": "2026-12-02",
+   "skill": "speaking",
+   "level": "B1",
+   "source": "online test 49.5 (screenshot shown 2026-12-02)"
   }
  ],
  "practice": [
