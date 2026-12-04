@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04T00:00",
+ "generated": "2026-12-04T12:00",
  "bab": 16,
  "sessions": [
   {
@@ -1509,37 +1509,49 @@
     "dueLeft": 231
    },
    "2026-12-01": {
-    "reviews": 31,
-    "again": 3,
+    "reviews": 126,
+    "again": 20,
     "hard": 0,
     "kaishiNew": 0,
     "rtkNew": 0,
-    "new": 0,
-    "ankiMin": 4,
-    "minnaRev": 31,
-    "kanjiNew": 0,
+    "new": 24,
+    "ankiMin": 16,
+    "minnaRev": 85,
+    "kanjiNew": 8,
     "dueLeft": 219
    },
    "2026-12-03": {
-    "reviews": 4,
-    "again": 3,
+    "reviews": 203,
+    "again": 114,
+    "hard": 1,
+    "kaishiNew": 0,
+    "rtkNew": 0,
+    "new": 0,
+    "ankiMin": 46,
+    "minnaRev": 4,
+    "kanjiNew": 0,
+    "dueLeft": 268
+   },
+   "2026-12-04": {
+    "reviews": 0,
+    "again": 0,
     "hard": 0,
     "kaishiNew": 0,
     "rtkNew": 0,
     "new": 0,
-    "ankiMin": 2,
-    "minnaRev": 4,
+    "ankiMin": 0,
+    "minnaRev": 0,
     "kanjiNew": 0,
-    "dueLeft": 268
+    "dueLeft": 225
    }
   },
-  "today": "2026-12-03",
-  "dueNow": 268,
+  "today": "2026-12-04",
+  "dueNow": 225,
   "kaishiOpened": 228,
-  "kaishiMature": 35,
+  "kaishiMature": 48,
   "kanjiKnown": 0,
-  "kanjiSeen": 215,
-  "kanjiList": "一七丈三上中乗九事二五人今仕休会伝住体何作使信俺借働僕優元兄先入全八六出分刻前勉動医十単友口同名君味呼品四回国場声売変夜夢大夫失女奴好始嫌嬉子学守家寝寺小少屋山市帰度座張強当役彼待心忘忙思悪意所手押持授換撮教料方族日明昨時暇暗書服朝本束来校業楽様次止歯母毎気水沢洗浴済無然父物独理生申男町留番白皆目知短研磨礼社神私究立簡約終経続緑置考者耳聞背自若葉行表製見解言許訳話語読誰調買資起足身辞進達違選部配長間降難電面頑頭頼顔願食飯飲高髪"
+  "kanjiSeen": 223,
+  "kanjiList": "一七丈三上中乗九事二五人今仕休会伝住体何作使信俺借働僕優元兄先入全八六出分切刻前勉動医十単友口同名君吸味呼品四回国場声売変夜夢大夫失女奴好始嫌嬉子学守家寝寺小少屋山市帰度座張強当役彼待心忘忙思悪意所手押持授掛換撮教料方族日明昨時暇暗書服朝本束来校業楽様次止歯母毎気水沢洗浴済無然父物独理生申男町留番白皆目知短研磨礼社神私究立簡約終経続緑置習考者耳聞背自若葉行表製見解言許訳話語読誰調貰買貸資起足身辞送進遊達違選部配長間降難電面頑頭頼顔願食飯飲高髪"
  },
  "plan": {
   "goals": [
