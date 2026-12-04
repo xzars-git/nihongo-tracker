@@ -4,6 +4,7 @@ __pycache__/
 
 promo/
 data/shadow/
+data/jobs/
 # Talk: only the code is in git; voice engines, downloads and personal reports/duets stay on the PC
 talk/aivis/
 talk/voicevox/
