@@ -11,12 +11,28 @@
     return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(box.iv) }, key, b64(box.ct))));
   }
 
+  const COLS = [["n", "#"], ["date", "Date"], ["company", "Company / role"], ["city", "City"], ["via", "Via"], ["status", "Status"]];
+  const SORT = "jobs.sort";
+  let sort = { k: "n", d: -1 };
+  try { sort = JSON.parse(localStorage.getItem(SORT)) || sort; } catch {}
+  const link = j => /^https?:\/\//.test(j.link || "") ? ` <a class="lk" href="${esc(j.link)}" target="_blank" rel="noopener noreferrer" aria-label="Open job ad">↗</a>` : "";
+
   function show(jobs) {
     const n = s => jobs.filter(j => j.status === s).length;
     $("#jbSum").textContent = `${jobs.length} total · ${n("applied")} applied · ${n("interview")} interview · ${n("offer")} offer · ${n("rejected")} rejected · ${n("todo")} to finish`;
-    const rows = jobs.map((j, i) => [i, j]).reverse().map(([i, j]) =>
-      `<tr><td>${i + 1}</td><td>${esc(j.date)}</td><td><b>${esc(j.company)}</b><br>${esc(j.role)}</td><td>${esc(j.city)}</td><td>${esc(j.via)}</td><td><span class="st ${esc(j.status)}">${esc(j.status)}</span>${j.note ? `<div class="note">${esc(j.note)}</div>` : ""}</td></tr>`).join("");
-    $("#jbBody").innerHTML = `<div class="jb-wrap"><table><thead><tr><th>#</th><th>Date</th><th>Company / role</th><th>City</th><th>Via</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+    const all = jobs.map((j, i) => ({ ...j, n: i + 1 }));
+    const val = (j, k) => k === "n" ? j.n : String(j[k] ?? "").toLowerCase();
+    all.sort((a, b) => { const x = val(a, sort.k), y = val(b, sort.k); return (x < y ? -1 : x > y ? 1 : a.n - b.n) * sort.d; });
+    const rows = all.map(j =>
+      `<tr><td>${j.n}</td><td>${esc(j.date)}</td><td><b>${esc(j.company)}</b>${link(j)}<br>${esc(j.role)}</td><td>${esc(j.city)}</td><td>${esc(j.via)}</td><td><span class="st ${esc(j.status)}">${esc(j.status)}</span>${j.note ? `<div class="note">${esc(j.note)}</div>` : ""}</td></tr>`).join("");
+    const head = COLS.map(([k, t]) => `<th aria-sort="${sort.k === k ? (sort.d > 0 ? "ascending" : "descending") : "none"}"><button type="button" data-k="${k}">${t}${sort.k === k ? (sort.d > 0 ? " ▲" : " ▼") : ""}</button></th>`).join("");
+    $("#jbBody").innerHTML = `<div class="jb-wrap"><table><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div>`;
+    $("#jbBody thead").onclick = e => {
+      const k = e.target.closest("button")?.dataset.k; if (!k) return;
+      sort = { k, d: sort.k === k ? -sort.d : (k === "n" || k === "date" ? -1 : 1) };
+      try { localStorage.setItem(SORT, JSON.stringify(sort)); } catch {}
+      show(jobs);
+    };
   }
 
   (async () => {
