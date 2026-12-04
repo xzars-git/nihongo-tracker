@@ -261,6 +261,12 @@
    "cat": "agreement",
    "wrong": "What the purpose of this",
    "right": "What is the purpose of this?"
+  },
+  {
+   "date": "2026-12-04",
+   "cat": "word",
+   "wrong": "then it's what it's",
+   "right": "Then it is what it is."
   }
  ],
  "words": [
