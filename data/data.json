@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05T12:00",
+ "generated": "2026-12-05T18:00",
  "bab": 16,
  "sessions": [
   {
@@ -649,6 +649,18 @@
    "min": 30,
    "shadowing": true,
    "note": "タメ口日本語Podcast―夏が来たーmust-have item for the summer【日本語聴解】 · baris 26/101"
+  },
+  {
+   "date": "2026-12-05",
+   "kind": "minna",
+   "mode": "bab 16 review (5 soal acak)",
+   "score": "2/5",
+   "ok": 2,
+   "total": 5,
+   "turns": null,
+   "min": null,
+   "shadowing": false,
+   "note": "label pola 4/5; salah: 歯を磨く (aratte), 終わる pakai を (kelima kali), soal 5 tertukar naik/turun dan tanpa label"
   }
  ],
  "mistakes": [
@@ -1095,9 +1107,9 @@
   {
    "item": "終わる",
    "right": "宿題が終わってから",
-   "wrong": "終わる tanpa objek, subjek pakai が (bukan を); 11-24: pakai を lagi (ulang), harus が; 11-24: pakai を lagi (ketiga kali), harus が; 11-24: pakai を lagi (keempat kali), harus が",
+   "wrong": "終わる tanpa objek, subjek pakai が (bukan を); 11-24: pakai を lagi (ulang), harus が; 11-24: pakai を lagi (ketiga kali), harus が; 11-24: pakai を lagi (keempat kali), harus が; 12-05: pakai を lagi (kelima kali), harus が",
    "interval": "1",
-   "due": "2026-11-25",
+   "due": "2026-12-06",
    "cat": "partikel"
   },
   {
@@ -1239,9 +1251,9 @@
   {
    "item": "歯を磨く (ha wo migaku)",
    "right": "歯を磨いて (migaite)",
-   "wrong": "tulis ha wo aratte; 洗う = cuci, 磨く = sikat/gosok",
+   "wrong": "tulis ha wo aratte; 洗う = cuci, 磨く = sikat/gosok; 12-05: tulis ha wo aratte lagi (kedua kali); 洗う = cuci, 磨く = sikat",
    "interval": "1",
-   "due": "2026-11-25",
+   "due": "2026-12-06",
    "cat": "lain"
   },
   {
@@ -1306,6 +1318,14 @@
    "wrong": "kalimat berhenti di bentuk て (tabete); kata kerja terakhir harus ます; soal 'after' butuh から",
    "interval": "1",
    "due": "2026-11-25",
+   "cat": "bentuk"
+  },
+  {
+   "item": "電車に乗る / 降りる (soal naik di Shibuya, turun di Shinjuku)",
+   "right": "渋谷で電車に乗って、新宿で降ります",
+   "wrong": "terbalik: eki wo orite (turun) dulu lalu norimasu; harus noru dulu baru oriru, dan 電車に乗る / 電車を降りる",
+   "interval": "1",
+   "due": "2026-12-06",
    "cat": "bentuk"
   }
  ],
@@ -1792,7 +1812,8 @@
    "2026-11-20": 58,
    "2026-11-23": 83,
    "2026-11-24": 125,
-   "2026-11-25": 6
+   "2026-11-25": 11,
+   "2026-12-05": 6
   },
   "afkSeconds": 300
  }
