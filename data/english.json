@@ -267,6 +267,30 @@
    "cat": "word",
    "wrong": "then it's what it's",
    "right": "Then it is what it is."
+  },
+  {
+   "date": "2026-12-07",
+   "cat": "word",
+   "wrong": "where's i need to create bro",
+   "right": "Where do I need to create it?"
+  },
+  {
+   "date": "2026-12-07",
+   "cat": "word",
+   "wrong": "i want it not that big system",
+   "right": "I don't want such a big system."
+  },
+  {
+   "date": "2026-12-07",
+   "cat": "spelling",
+   "wrong": "impplement this bro",
+   "right": "implement this"
+  },
+  {
+   "date": "2026-12-07",
+   "cat": "word",
+   "wrong": "implement skill u need",
+   "right": "use any skills you need"
   }
  ],
  "words": [
@@ -461,6 +485,42 @@
    "word": "supersede",
    "meaning": "to replace an older rule or system",
    "example": "The 2026 decree supersedes the 2024 test grid."
+  },
+  {
+   "date": "2026-12-07",
+   "word": "origin",
+   "meaning": "server CloudFront gets files from",
+   "example": "The S3 bucket is the origin of my distribution."
+  },
+  {
+   "date": "2026-12-07",
+   "word": "invalidate (a cache)",
+   "meaning": "make old saved copies expire",
+   "example": "I invalidated the cache after updating the page."
+  },
+  {
+   "date": "2026-12-07",
+   "word": "fit for purpose",
+   "meaning": "good enough for the job it needs",
+   "example": "A simple WhatsApp flow is fit for purpose for this sales page."
+  },
+  {
+   "date": "2026-12-07",
+   "word": "overlay",
+   "meaning": "to put one layer over another",
+   "example": "Saved edits overlay the default products."
+  },
+  {
+   "date": "2026-12-07",
+   "word": "checkout",
+   "meaning": "the step where a customer confirms an order",
+   "example": "The checkout takes less than a minute."
+  },
+  {
+   "date": "2026-12-07",
+   "word": "redeploy",
+   "meaning": "to put a new version live again",
+   "example": "I redeployed the site before the interview."
   }
  ]
 }
