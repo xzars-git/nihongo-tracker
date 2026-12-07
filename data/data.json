@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07T00:00",
+ "generated": "2026-12-07T12:00",
  "bab": 16,
  "sessions": [
   {
@@ -1563,10 +1563,22 @@
     "minnaRev": 0,
     "kanjiNew": 0,
     "dueLeft": 270
+   },
+   "2026-12-07": {
+    "reviews": 0,
+    "again": 0,
+    "hard": 0,
+    "kaishiNew": 0,
+    "rtkNew": 0,
+    "new": 0,
+    "ankiMin": 0,
+    "minnaRev": 0,
+    "kanjiNew": 0,
+    "dueLeft": 284
    }
   },
-  "today": "2026-12-06",
-  "dueNow": 270,
+  "today": "2026-12-07",
+  "dueNow": 284,
   "kaishiOpened": 228,
   "kaishiMature": 48,
   "kanjiKnown": 0,
@@ -1814,7 +1826,7 @@
    "2026-11-24": 125,
    "2026-11-25": 11,
    "2026-12-05": 11,
-   "2026-12-06": 38
+   "2026-12-06": 43
   },
   "afkSeconds": 300
  }
