@@ -150,6 +150,9 @@ footer{padding-bottom:40px}
 .dash h2{font-size:22px;margin-bottom:12px}
 .sub3{font:700 13px 'JetBrains Mono',monospace;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:18px 0 10px}.sub3:first-of-type{margin-top:0}
 @media (max-width:860px){.dash{grid-template-columns:minmax(0,1fr)}}
+/* phone: summary, then Today, then the alerts and the rest */
+@media (max-width:600px){main:has(>.dash){display:flex;flex-direction:column}.dash{display:contents}#backToday{align-self:flex-start}
+  #backToday,.sum{order:-2}.dash section:first-child{order:-1;margin-top:18px}}
 /* Alerts: one card shape for every level, escalating by colour (site palette: yellow -> coral -> deep red -> black) and size */
 :root{--rd:#D1202F;--onr:#111}
 @media (prefers-color-scheme:light){:root{--rd:#8F0A1E;--onr:#fff}}

@@ -22,14 +22,14 @@
   const first = D.sessions.map(s => s.date).sort()[0] || today;
   const fullRounds = d => (byDay[d] || []).filter(s => s.kind === "kanji" && s.total >= P.daily.kanjiPerRound);
   const isRest = d => (P.restDays || []).includes(new Date(d + "T00:00:00Z").getUTCDay());
-  // Daily floor = Anki cleared + one active session (rest day: Anki only). Everything else is flexible and judged per week.
+  // Daily floor = Anki done (daily.ankiReviews reviews, or none left) + one active session (rest day: Anki only). Everything else is flexible and judged per week.
   const chat = d => (D.study?.days || {})[d];                                       // measured study-chat minutes
   const otherMin = d => (chat(d) || 0) + (byDay[d] || []).reduce((x, s) => x + (s.min || 0), 0);
   const status = d => {
     const a = A.days[d] || {}, ss = byDay[d] || [];
     return {
       // dueLeft = reviews left at that day's last sync; old days without it count any review
-      anki: a.dueLeft === undefined ? d !== A.today && (a.reviews || 0) > 0 : a.dueLeft === 0,
+      anki: (a.reviews || 0) >= P.daily.ankiReviews || (a.dueLeft === undefined ? d !== A.today && (a.reviews || 0) > 0 : a.dueLeft === 0),
       // 30+ measured chat minutes; a row with its own minutes (paper, Talk, Duet: --menit) or any row on a day without chat data counts as one session
       active: (chat(d) || 0) >= 30 || ss.some(s => s.min != null) || (chat(d) === undefined && ss.length > 0),
     };
@@ -144,8 +144,9 @@
       `<div class="cstat"><div><small>SYSTEM INTEGRITY</small><b>${integ}%</b><i class="ib"><u style="width:${integ}%"></u></i></div>` +
       `<div><small>THREAT LEVEL</small><span class="tl">${"<u class='on'></u>".repeat(thr)}${"<u></u>".repeat(10 - thr)}</span></div></div></div>`);
   };
+  const babNorm = Math.max(1, wk.bab - prev.bab) / 6;  // a review week adds no chapter: 0 would make any gap look infinitely late
   behind(A.kaishiOpened ?? 0, wk.kaishi, P.daily.kaishiNew, "alert.kaishi");
-  behind(D.bab ?? 0, wk.bab, (wk.bab - prev.bab) / 6, "alert.minna");
+  behind(D.bab ?? 0, wk.bab, babNorm, "alert.minna");
 
   // ---------- toward N3: what the exam needs vs what is learned, and when the current pace gets there ----------
   const NEED = { vocab: 6000, kanji: 1000 };
@@ -313,7 +314,7 @@
     heat: Array.from({ length: 56 }, (_, i) => { const x = addDays(today, i - 55); return x < first ? -1 : level(x); }),
     prog: [
       { name: t("fx.wKaishi"), unit: "fx.st.words", ...gauge(A.kaishiOpened ?? 0, wk.kaishi, P.daily.kaishiNew) },
-      { name: t("fx.wMinna"), unit: "fx.st.chapters", ...gauge(D.bab ?? 0, wk.bab, (wk.bab - prev.bab) / 6) },
+      { name: t("fx.wMinna"), unit: "fx.st.chapters", ...gauge(D.bab ?? 0, wk.bab, babNorm) },
       { name: t("fx.wKanji"), unit: "fx.st.kanji", ...gauge(kanjiWeek, kanjiStep, kanjiStep / 6) },
     ],
     light: light(today), kanjiNew: a.kanjiNew || 0, speak: speak([today]),

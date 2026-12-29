@@ -41,6 +41,7 @@
   "study": { "sessionTitle": "Belajar Minna no Nihongo", "afkSeconds": 300 },
   "daily": {
     "kaishiNew": 15,
+    "ankiReviews": 50,
     "kanjiRounds": 8,
     "kanjiPerRound": 10,
     "kaiwaTurns": 5

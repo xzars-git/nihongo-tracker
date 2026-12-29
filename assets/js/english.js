@@ -22,7 +22,7 @@
   };
 
   const h1 = "English · IELTS";
-  if (!E) { document.getElementById("page").innerHTML = `<h1>${h1}</h1><p>…</p>`; return; }
+  if (!E) { document.getElementById("page").innerHTML = `<h1>${h1}</h1><p class="banner bad" role="alert">${t("banner.fail")}</p>`; return; }
   const last = [...E.levels, ...E.practice, ...E.mistakes, ...E.words].map(r => r.date).sort().pop();
   const cats = {};
   for (const m of E.mistakes) cats[m.cat] = (cats[m.cat] || 0) + 1;
