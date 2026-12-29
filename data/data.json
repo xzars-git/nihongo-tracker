@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-29T11:59",
+ "generated": "2026-12-29T18:00",
  "bab": 16,
  "sessions": [
   {
@@ -1667,6 +1667,7 @@
   },
   "daily": {
    "kaishiNew": 15,
+   "ankiReviews": 50,
    "kanjiRounds": 8,
    "kanjiPerRound": 10,
    "kaiwaTurns": 5
