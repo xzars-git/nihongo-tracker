@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-01T00:00",
+ "generated": "2027-01-01T12:00",
  "bab": 16,
  "sessions": [
   {
@@ -1600,7 +1600,7 @@
     "kanjiNew": 23,
     "dueLeft": 410
    },
-   "2026-12-31": {
+   "2027-01-01": {
     "reviews": 0,
     "again": 0,
     "hard": 0,
@@ -1610,11 +1610,11 @@
     "ankiMin": 0,
     "minnaRev": 0,
     "kanjiNew": 0,
-    "dueLeft": 445
+    "dueLeft": 447
    }
   },
-  "today": "2026-12-31",
-  "dueNow": 445,
+  "today": "2027-01-01",
+  "dueNow": 447,
   "kaishiOpened": 232,
   "kaishiMature": 52,
   "kanjiKnown": 0,
